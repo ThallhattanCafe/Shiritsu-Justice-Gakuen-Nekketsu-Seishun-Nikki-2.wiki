@@ -1,27 +1,34 @@
-# Translation status — v0.64
+# Translation status — v0.103
 
-This is a work-in-progress School Life translation, not a complete English release. Other modes are secondary, and Japanese text remains.
+Released 28 October 2026. This is an English School Life preview for the Japanese PS1 / PSX game, SLPS-02120.
 
-## Text coverage
+## Translated
 
-The extracted catalogue contains 18,807 distinct entries: 7,855 translated at every recorded reference, 121 translated at some references, and 10,831 with no translated reference. These counts do not measure playthrough completion or tested routes.
+All **18,807 / 18,807 entries in the extracted scenario catalogue** are translated across their known references. This includes the later school-year dialogue and endings, with a final pronoun and wording review. It is a text-catalogue count, not a claim that every game screen or every route has been tested.
 
-Recent work includes all 19 August festival companions in both gender variants, August camps for all five schools, September school scenes and festivals, and further Edge, Hayato and Daigo friendship and birthday scenes. Earlier menus, character creation, training, school and town encounters, exams and summer outings remain included. Coverage is uneven outside those areas.
+The combat graphics work adds:
 
-## Checks completed
+- 32 previously untranslated tutorial/exam instruction sets. All 33 instruction atlases are included; the existing July translation also received a clearer HUD title.
+- 210 move-name slots across 32 edit-character cards, including repeated names.
+- English category and light/heavy attack labels on 56 cards: the 32 edit-character cards and 24 regular-fighter cards.
+- Shorter, outlined English lesson titles for the combat HUD.
 
-- Independent BPS reconstruction matched the exact v0.64 build hash.
-- Binary comparisons, compressed-asset checks and script-structure audits passed.
-- Targeted emulator checks used PCSX ReARMed HLE/interpreter.
-- Festival testing covered 22 activity branches and three sequences from activities into dance selection. Partner menus for all five schools were visually checked. Selected Batsu, Nagare and Akira dance-result returns passed.
-- The newest friendship batch passed 11 of 18 targeted routes before testing stopped, through Hayato's second-stage female route.
+Move names are working English localizations; the official terminology still needs a consistency review. The game continues to hide moves that the character has not learned.
 
-## Still to test
+## Still to translate
 
-- A complete School Life year and all branches.
-- Real PlayStation BIOS and DuckStation configurations.
-- The remaining Hyo dance check and the full range of dance success, average and poor outcomes.
-- Hayato's birthday and Daigo's newer friendship routes.
-- A final visual pass on all new dialogue and all festival result combinations.
+- Team-Up move names in the shared graphic atlas.
+- Command conditions and qualifiers, including in-air, charge and repeat instructions.
+- Individual move names on the 24 regular-fighter cards. Their category and light/heavy labels are already translated.
+- The character-data heading and stat page.
+- Some exam HUD labels and calendar exam banners.
 
-The main-page screenshots show real translated scenes running in the emulator. They were captured during development, including earlier builds whose text is retained in v0.64. They do not imply that every route has passed testing.
+These are known remaining screens, not an exhaustive count of every graphical string. There is no reliable percentage for this remaining work yet. The next translation pass will focus on these move-list and exam details.
+
+## Testing still to do
+
+The BPS patch was independently decoded and reconstructed the exact tested build. All 89 new or revised graphic streams matched the final disc, and the 103 scenario assets remained unchanged from v0.102. Compression, sector and full-disc checks passed.
+
+Targeted PCSX-ReARMed HLE/interpreter checks loaded the July, December and March exams through normal controls from pre-exam fixtures. The English textures matched VRAM exactly; complete instructions, two edit-card types and all three exam HUD titles were visually checked. The March exam returned to the calendar normally.
+
+The 30 ordinary lessons, every card and unlock combination, and the regular-fighter cards still need individual in-game checks. Real-BIOS and DuckStation validation, actual character registration, and a complete school-year playthrough with all branches remain pending. Earlier testing includes targeted dialogue and calendar checks for both protagonists; it does not cover every route.
