@@ -1,64 +1,40 @@
-# Installing v0.64
+# Installing v0.103
 
-You need your own dump of **Shiritsu Justice Gakuen: Nekketsu Seishun Nikki 2 (Japan), SLPS-02120**, in BIN/CUE format, and a PS1 emulator. Supply your own PlayStation BIOS if your emulator requires one.
+This patch is for **Shiritsu Justice Gakuen: Nekketsu Seishun Nikki 2 (Japan), SLPS-02120**, on PlayStation / PS1 / PSX.
 
-## 1. Check the original image
+1. Download **Justice-Gakuen-2-English-School-Life-v0.103.zip** from the [v0.103 release](https://github.com/ThallhattanCafe/Shiritsu-Justice-Gakuen-Nekketsu-Seishun-Nikki-2/releases/tag/v0.103) and extract it.
+2. Start with your **original, unmodified Japanese BIN/CUE**. Do not apply this patch over v0.64 or another English build. Keep the original files.
+3. Use a BPS-compatible patcher, such as [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/). Select your original **BIN** as the ROM and the included **.bps** as the patch, then apply it. Do not patch the CUE, an ISO conversion or a CHD directly.
+4. Name the resulting file **Justice Gakuen 2 - English School Life v0.103.bin** and place it beside the included **Justice Gakuen 2 - English School Life v0.103.cue**. The CUE is a small text descriptor; it contains no game data. If you use a different BIN filename, edit the quoted FILE line in the CUE to match it exactly.
+5. Load the **CUE** in your PlayStation emulator. Configure your controller and provide your own BIOS if your emulator requires it.
 
-Keep a backup of your original BIN and CUE. Always patch the original Japanese BIN, including when updating from an older English patch.
+Back up your memory card before switching versions. Prefer loading a normal in-game save: an old emulator save state can retain old text or graphics in memory. Memory-card filenames may need to be matched to the new game filename in your emulator. Full save compatibility across every emulator has not been tested.
 
-The supported source BIN is **663,216,960 bytes** with SHA-256:
+## Check your files
 
-```text
+Original BIN size: **663,216,960 bytes**.
+
+Original BIN SHA-256:
+```
 62dbc6ca47ec8d9dfbb5797f35d4e720d63e00b5a8e0edd080b149c3ff4f1823
 ```
 
-On Windows, check it in PowerShell with the command below, replacing the example path with your file:
-
-```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\path\to\your-original-game.bin'
+Patched v0.103 BIN SHA-256:
+```
+a09cea7d0f7ddd84dd8b9115da96fc5868c25fd65bf3a6686674cf7573065e25
 ```
 
-If the hash differs, stop: this release has not been verified against that image. Do not bypass checksum warnings. A CUE, ISO or CHD is not the expected input.
-
-## 2. Apply the patch
-
-1. Download **Justice-Gakuen-2-English-School-Life-v0.64.zip** from the [v0.64 release](https://github.com/ThallhattanCafe/Shiritsu-Justice-Gakuen-Nekketsu-Seishun-Nikki-2/releases/tag/v0.64), under Assets. The automatic GitHub source-code archives are not the patch download.
-2. Extract the ZIP. It contains a BPS patch, this guide, checksums and a CUE text file.
-3. Open [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) or another BPS-compatible patcher.
-4. For **ROM file**, select your original Japanese **BIN**. For **Patch file**, select **Justice-Gakuen-2-English-School-Life-v0.64.bps**.
-5. Choose **Apply patch** and save the patched BIN separately from the original. Large PS1 images can take time and memory to process.
-
-## 3. Set up the CUE
-
-Rename the patched output to exactly **Justice Gakuen 2 - English School Life v0.64.bin**. Put the included **Justice Gakuen 2 - English School Life v0.64.cue** beside it. The CUE is a short text file pointing to that filename; it contains no game data.
-
-Avoid accidental `.bin.bin` or `.cue.txt` extensions when Windows hides extensions. The CUE should read:
-
-```cue
-FILE "Justice Gakuen 2 - English School Life v0.64.bin" BINARY
-  TRACK 01 MODE2/2352
-    INDEX 01 00:00:00
+BPS SHA-256:
+```
+58564b5cdad2cb92d7b6ed8575b2988ac7500cbbca6cc00e099c7216d4cf0151
 ```
 
-The patched BIN should be **663,216,960 bytes**, with SHA-256:
+On Windows, run `Get-FileHash -Algorithm SHA256 "C:\path\to\your-file.bin"` in PowerShell. If the original hash differs, stop and check the dump; do not bypass a patcher mismatch warning.
 
-```text
-713e848fb9779162a3b5661a307badafae75b73ba43f7c0fae690f197aadd7c1
-```
+## What to expect
 
-## 4. Start the game
+All 18,807 extracted scenario entries are translated, along with additional combat instructions and move-list graphics. Some graphics remain Japanese. See [Translation status](https://github.com/ThallhattanCafe/Shiritsu-Justice-Gakuen-Nekketsu-Seishun-Nikki-2/wiki/Translation-status) for the remaining work and test coverage.
 
-Configure your emulator and controller, then open the **patched CUE**. Enter School Life mode. Some text is still Japanese in this preview.
+Targeted testing used PCSX-ReARMed with HLE/interpreter settings. Real-BIOS and DuckStation testing is still pending. This is a work-in-progress preview, not a fully playtested English release.
 
-Targeted testing used PCSX ReARMed with HLE/interpreter settings. Real-BIOS and DuckStation testing is pending; those configurations are not yet verified for this release. Enhancement settings were not part of the release checks.
-
-Boot from the disc image for a clean test rather than loading an old emulator save state. Back up memory cards before testing a new patch version. Old save-state compatibility is not guaranteed.
-
-## Troubleshooting
-
-- **Checksum mismatch:** use the original Japanese BIN, not a CUE, compressed image or previously patched BIN. Compare the source hash above.
-- **Disc not found:** keep the CUE and BIN together; the filename inside the CUE must match the BIN exactly.
-- **Japanese text remains:** untranslated scenes are expected. Check that you opened the patched CUE and that the output hash matches.
-- **Crash or broken text:** [report the problem](https://github.com/ThallhattanCafe/Shiritsu-Justice-Gakuen-Nekketsu-Seishun-Nikki-2/issues) with emulator version, BIOS or HLE setup, school, character, in-game date, reproduction steps and a screenshot. Do not attach game images or BIOS files.
-
-See [Translation status](https://github.com/ThallhattanCafe/Shiritsu-Justice-Gakuen-Nekketsu-Seishun-Nikki-2/wiki/Translation-status) for the remaining testing work.
+The download contains the BPS patch, CUE text descriptor, documentation and checksums only. It contains no ROM, BIN, ISO, CHD, BIOS, emulator or translation dump.
