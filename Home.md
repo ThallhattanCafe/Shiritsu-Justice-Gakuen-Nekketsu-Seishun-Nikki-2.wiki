@@ -1,9 +1,11 @@
-# English School Life patch
+# V1.0 — Final English translation
 
-The current preview is **v0.103**, released 28 October 2026. All 18,807 extracted scenario entries are translated, with additional combat instructions and move-list graphics. Some graphical text and playtesting remain unfinished.
+This is the full English translation of **Shiritsu Justice Gakuen: Nekketsu Seishun Nikki 2** and the final version.
 
-- [Download v0.103](https://github.com/ThallhattanCafe/Shiritsu-Justice-Gakuen-Nekketsu-Seishun-Nikki-2/releases/tag/v0.103)
+- [Download V1.0](https://github.com/ThallhattanCafe/Shiritsu-Justice-Gakuen-Nekketsu-Seishun-Nikki-2/releases/tag/V1.0)
 - [Installation](Installation)
-- [Translation status and remaining work](Translation-status)
+- [Translation status](Translation-status)
+- [License](https://github.com/ThallhattanCafe/Shiritsu-Justice-Gakuen-Nekketsu-Seishun-Nikki-2/blob/V1.0/LICENSE)
 
 For the Japanese PlayStation game, SLPS-02120. Patch only; no game image or BIOS.
+
